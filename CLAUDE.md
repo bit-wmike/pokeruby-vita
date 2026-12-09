@@ -2,7 +2,7 @@
 
 Diese Datei ist die Übergabe aus der bisherigen Arbeit (Claude-App/Cowork, Okt.–Nov. 2026)
 an Claude Code. Sie beschreibt Projekt, Arbeitsweise, Stand, Technik und Testwerkzeuge.
-Stand: **Version 0.3.16** (Commit „0.3.16: shadows only under the battlers …“).
+Stand: **Version 0.3.19** (0.3.17 NPC-Limit/Leistung, 0.3.18 Log, 0.3.19 Log-Dateiname).
 
 ## 1. Projekt in einem Satz
 Nativer Vita-Port der deutschen Pokémon-Saphir-Version (später Rubin) auf Basis der
@@ -24,6 +24,8 @@ pret/pokeruby-Decomp: der C-Code des Spiels läuft direkt auf der Vita, die GBA-
   Hintergrundarbeit erst melden, wenn sie fertig ist.
 - **Nur in Mikes eigene Repos pushen** (nie zu pret oder anderen Forks). Keine privaten Daten
   (E-Mail, Passwörter, Accounts, NAS-Adressen) in Repo/Verlauf.
+- **Log-Regel (Mike, für alle Vita-Spiele):** immer ein ausführliches Log im Spielordner, Dateiname
+  `<spielname>-log.txt`, vorheriger Lauf `<spielname>-log_prev.txt` (nie nur `log.txt`).
 - Versionsnummer muss sichtbar sein (LiveArea-Hintergrund und Titelbild) – ist umgesetzt
   über `platform/vita/VERSION`.
 
@@ -77,14 +79,14 @@ make -f Makefile.port TARGET=vita vpk -j16    # Vita            -> build/port-vi
   (vita2d), Kampf-Layer auf der GPU; `vita_hq.c` – HQ-Shader und **Scale3x-Shader** fürs Kampffeld.
 - `platform/host/main_host.c` – Headless-Testläufer (Screenshots als PPM, Eingaben per Env).
 - Vita-Daten: `ux0:data/pokemon_saphir/` (Flash-Save `saphir.sav`, Emulator-kompatibel, `settings.ini`).
-- **Log** (ab 0.3.18, `port/port_log.c` + `Platform_Log` in `main_vita.c`): `ux0:data/pokemon_saphir/log.txt`
-  (vorheriger Lauf `log_prev.txt`). Jede Zeile `[min:s.ms fFrame]`. Inhalt: Start (Version, Datum),
+- **Log** (ab 0.3.18, `port/port_log.c` + `Platform_Log` in `main_vita.c`): `ux0:data/pokemon_saphir/pokemon_saphir-log.txt`
+  (vorheriger Lauf `pokemon_saphir-log_prev.txt`; Rubin `pokemon_rubin-…`). Jede Zeile `[min:s.ms fFrame]`. Inhalt: Start (Version, Datum),
   `[sys]` (Akku, Takte, Speicher; alle 60 s), `[perf]` jede Sekunde (Arbeit avg/max, >16,7 ms, übersprungene
   Frames, Zeit je Render-Durchgang, Present-Schritte wait/upload/draw/pace, NPCs, Sprites, Audio-Aussetzer),
   `[slow]` je Frame über 16,7 ms (max. 5/s), `[scene]` Callback-Wechsel, `[map]`, `[weather]`,
   `[battle]` Start/Ende mit Teams, `[keys]`, `[ui]`, `[state]`, `[hang]`. Geschrieben über RAM-Puffer
   von einem eigenen Thread alle 0,5 s (Absturz: max. 0,5 s fehlen), Grenze 24 MB.
-  Adressen zu Namen: `python3 tools/port/log_names.py log.txt pokemon_sapphire_vita-<version>.elf`.
+  Adressen zu Namen: `python3 tools/port/log_names.py pokemon_saphir-log.txt pokemon_sapphire_vita-<version>.elf`.
   Am Host gleiche Zeilen mit `PKR_LOG=1`.
 
 ## 6. Festgelegte Entscheidungen (nicht ohne Mike ändern)

@@ -5,7 +5,7 @@
  *  - Audio: one BGM port at 48 kHz fed from a ring buffer by a thread.
  *  - Input: Vita buttons -> GBA keys; START+SELECT opens the port menu.
  *  - Files in ux0:data/<game>/: the flash save (128 KiB, the same format as
- *    emulator .sav files), settings.ini, log.txt (previous run: log_prev.txt).
+ *    emulator .sav files), settings.ini, <game>-log.txt (previous run: <game>-log_prev.txt).
  *
  * The game data is part of the build (made from the decomp's assets).
  */
@@ -39,14 +39,17 @@
 #ifdef RUBY
 #define GAME_NAME "Pokemon Rubin"
 #define DATA_DIR "ux0:data/pokemon_rubin"
+#define LOG_NAME "pokemon_rubin"
 #define SAVE_NAME "rubin.sav"
 #else
 #define GAME_NAME "Pokemon Saphir"
 #define DATA_DIR "ux0:data/pokemon_saphir"
+#define LOG_NAME "pokemon_saphir"
 #define SAVE_NAME "saphir.sav"
 #endif
 #define SAVE_PATH DATA_DIR "/" SAVE_NAME
-#define LOG_PATH DATA_DIR "/log.txt"
+#define LOG_PATH DATA_DIR "/" LOG_NAME "-log.txt"
+#define LOG_PREV DATA_DIR "/" LOG_NAME "-log_prev.txt"
 
 #define TEX_W 480
 #define TEX_H 272
@@ -57,7 +60,7 @@ int _newlib_heap_size_user = 128 * 1024 * 1024;
 /* ---------------------------------------------------------------- log */
 
 /* Every line gets time since start and frame number (port_log.c) and goes
- * into a RAM buffer; a low priority thread writes it to log.txt every half
+ * into a RAM buffer; a low priority thread writes it to the log file every half
  * second, so the game thread never waits for the memory card (before 0.3.18
  * each line was written and flushed at once). Lost on a crash: at most the
  * last half second. Above LOG_LIMIT bytes only warnings/hangs are kept. */
@@ -871,7 +874,7 @@ static int MenuChange(int item, int d)
             } else if (VitaHq_Available()) {
                 gPortConfig.displayStyle = PORT_STYLE_HQ;
             } else {
-                snprintf(sMenuNote, sizeof(sMenuNote), "HQ braucht ur0:data/libshacccg.suprx (siehe log.txt)");
+                snprintf(sMenuNote, sizeof(sMenuNote), "HQ braucht ur0:data/libshacccg.suprx (siehe " LOG_NAME "-log.txt)");
             }
             break;
         case MI_FPS: gPortConfig.frameRate30 ^= 1; break;
@@ -1171,8 +1174,8 @@ int main(int argc, char **argv)
     scePowerSetGpuXbarClockFrequency(166);
 
     sceIoMkdir(DATA_DIR, 0777);
-    sceIoRemove(DATA_DIR "/log_prev.txt");
-    sceIoRename(LOG_PATH, DATA_DIR "/log_prev.txt");
+    sceIoRemove(LOG_PREV);
+    sceIoRename(LOG_PATH, LOG_PREV);
     LogInit();
     CheckGthreads();
     LogSystem();
