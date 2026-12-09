@@ -73,13 +73,18 @@ static uint32_t mode1_backdrop_key_last;
 
 /* Window edges in GBA-screen coordinates -> wide frame coordinates. */
 int virtuappu_mode1_win_port;   /* window edges mapped even at offset 0 */
+int virtuappu_mode1_win_stretch_x;   /* horizontal window edges scaled 240 -> frame width */
 const uint8_t *virtuappu_mode1_line_mask;   /* lines to render (NULL: all) */
 static inline void mode1_port_window(int* left, int* right, int* top, int* bottom) {
     const bool port = virtuappu_mode1_win_port || virtuappu_mode1_win_dx || virtuappu_mode1_win_dy;
     if (port && *left == *right)
         return;   /* an empty window (Flash's darkness above and below the
                    * light) stays empty in the wide view */
-    if (port) {
+    if (port && virtuappu_mode1_win_stretch_x) {
+        /* the edges across the whole frame width (field move band opening) */
+        *left = *left * MODE1_GBA_WIDTH / 240;
+        *right = *right >= 240 ? 1024 : *right * MODE1_GBA_WIDTH / 240;
+    } else if (port) {
         *left = *left == 0 ? 0 : *left + virtuappu_mode1_win_dx;
         *right = *right >= 240 ? 1024 : *right + virtuappu_mode1_win_dx;
     }

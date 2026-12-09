@@ -809,6 +809,7 @@ static void ClearKnobs(void)
     virtuappu_mode1_line_mask = NULL;
     virtuappu_mode1_win_dx = virtuappu_mode1_win_dy = 0;
     virtuappu_mode1_win_port = 1;
+    virtuappu_mode1_win_stretch_x = 0;
     virtuappu_mode1_line_dy = 0;
     virtuappu_mode1_obj_port = 1;
     for (i = 0; i < 128; i++) {

@@ -48,7 +48,7 @@
 // Port, wide view (480x272 shows about twice the GBA screen): more object
 // events at runtime, otherwise people in busy towns/routes appear late at the
 // edge. Saving keeps the 16 nearest the player (src/load_save.c).
-#define OBJECT_EVENTS_COUNT 32
+#define OBJECT_EVENTS_COUNT 40   /* 33 needed in the Lilycove contest hall */
 #else
 #define OBJECT_EVENTS_COUNT 16
 #endif

@@ -52,6 +52,7 @@ typedef struct virtuappu_mode1_region {
 extern virtuappu_mode1_region virtuappu_mode1_bg_regions[4][VIRTUAPPU_MODE1_MAX_REGIONS];
 extern int virtuappu_mode1_bg_region_count[4];
 extern int virtuappu_mode1_win_port;
+extern int virtuappu_mode1_win_stretch_x;
 /* Pokémon port: lines to render (NULL = all; 0 = line skipped, its output
  * row left as it is). The battle's UI/HUD passes need only a few lines. */
 extern const uint8_t *virtuappu_mode1_line_mask;

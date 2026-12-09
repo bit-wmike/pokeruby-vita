@@ -259,6 +259,7 @@ static void Reset(void)
     }
     virtuappu_mode1_win_dx = virtuappu_mode1_win_dy = 0;
     virtuappu_mode1_win_port = 0;
+    virtuappu_mode1_win_stretch_x = 0;
     virtuappu_mode1_line_dy = 0;
     virtuappu_mode1_obj_port = 0;
     for (i = 0; i < 128; i++)
@@ -510,6 +511,9 @@ int PortView_BeginFrame(void)
     if (PortFieldMoveShowMonActive()) {   /* its window: the middle of the frame */
         virtuappu_mode1_win_dx = (PORT_WIDE_W - PORT_GBA_W) / 2;
         virtuappu_mode1_win_dy = (PORT_WIDE_H - PORT_GBA_H) / 2;
+        virtuappu_mode1_win_stretch_x = 1;   /* the band opens across the whole width (no jump at the end) */
+    } else {
+        virtuappu_mode1_win_stretch_x = 0;
     }
 
     virtuappu_mode1_obj_port = 1;

@@ -2,7 +2,8 @@
 
 Diese Datei ist die Übergabe aus der bisherigen Arbeit (Claude-App/Cowork, Okt.–Nov. 2026)
 an Claude Code. Sie beschreibt Projekt, Arbeitsweise, Stand, Technik und Testwerkzeuge.
-Stand: **Version 0.3.19** (0.3.17 NPC-Limit/Leistung, 0.3.18 Log, 0.3.19 Log-Dateiname).
+Stand: **Version 0.3.20** (0.3.17 NPC-Limit/Leistung, 0.3.18 Log, 0.3.19 Log-Dateiname,
+0.3.20 40 NPC-Plätze, VM-Band öffnet über die volle Breite).
 
 ## 1. Projekt in einem Satz
 Nativer Vita-Port der deutschen Pokémon-Saphir-Version (später Rubin) auf Basis der
@@ -30,9 +31,9 @@ pret/pokeruby-Decomp: der C-Code des Spiels läuft direkt auf der Vita, die GBA-
   über `platform/vita/VERSION`.
 
 ## 3. Repo, Git, Commits
-- Fork: `https://github.com/bit-wmike/pokeruby-vita`. Lokaler Arbeitsbranch **`port`**.
-  Pushen immer: `git push origin port:main` **und** `git push origin port`
-  (der Remote-Branch `port` existiert versehentlich mit und wird synchron gehalten).
+- Fork: `https://github.com/bit-wmike/pokeruby-vita`. Gearbeitet und gepusht wird **nur auf `main`**
+  (Mike, 09.12.2026; `git push origin main`). `master` bleibt die pret-Basis, `port` ist veraltet
+  und wird von Mike gelöscht.
 - Commits als `bit-wmike <295828+bit-wmike@users.noreply.github.com>`, z. B.
   `git -c user.name=bit-wmike -c user.email=295828+bit-wmike@users.noreply.github.com commit ...`
 - Commit-Nachricht: `0.3.x: kurze Zusammenfassung` + Stichpunkte. Pro ausgelieferter VPK ein
@@ -133,12 +134,11 @@ Kartengrenzen in der Bühne, Ballwurf im Doppel, Flash, Leitern, Musik, Item-Edi
   Himmelssäule.
 
 ### Bekannte Grenzen / offene Punkte
-- NPC-Limit: am Port 32 aktive Personen (`OBJECT_EVENTS_COUNT`), Spielstand bleibt bei 16
+- NPC-Limit: am Port 40 aktive Personen (`OBJECT_EVENTS_COUNT`), Spielstand bleibt bei 16
   (`OBJECT_EVENTS_SAVE_COUNT`, beim Speichern Spieler + 15 nächste). Sprite-Reserve 24/64 für
-  Personen ab Platz 17. Diagnose `PKR_OBJ_LOG=k`. Wettbewerbshalle Seegrasulb braucht 33 → 1 fehlt.
+  Personen ab Platz 17. Diagnose `PKR_OBJ_LOG=k`. Wettbewerbshalle Seegrasulb (33) vollständig.
 - Attacken 253 (Aufruhr) und 258 (Hagel) hängen im automatischen Attacken-Test (Testskript, kein
   Absturz); Attacke ~250 beendet den Testkampf → Test ab 254/259 neu starten.
-- VM-Einblendung: beim Aufgehen des Fensters ein kurzer Ein-Frame-Rest links (Übergang).
 - Leistung: Doppelkampf war zuletzt 16–18 ms auf der Vita → muss runter (Release-Ziel).
 - Testkonzept (Sweeps, mGBA-Vergleich, Auto-Zustand/„Fehler melden“) siehe Projekt-Doku
   `testkonzept.md`; Karten/NPC/Trainer/Arten/Attacken-Sweeps liefen zuletzt bei 0.2.8 grün,
@@ -181,6 +181,8 @@ Wichtige Env-Variablen (alle in `port/port_test.c`, `platform/host/main_host.c`,
 ## 10. Technik-Fallstricke (gelernt)
 - Kampf-Backdrop ist Alpha 0 (Bühne scheint durch). Aufhellen/Abdunkeln/Blend auf Alpha-0 nur,
   wenn `virtuappu_mode1_backdrop_key` gesetzt ist (Kampf) – sonst gingen Tür-Fades kaputt.
+- VM-Band: `virtuappu_mode1_win_stretch_x` skaliert die waagrechten Fensterkanten 240 → 480
+  (sonst sprang die linke Kante beim Aufgehen von 120 auf 0).
 - Fensterkanten in Weitsicht: `virtuappu_mode1_win_port=1` setzen, sonst werden Fenster bei
   Versatz 0 nicht umgerechnet (Werft-/Hafen-Blitz).
 - Bühnen-Fade: normale Fades aus `gPaletteFade`, Schnell-Fades/beendete Fades aus den Paletten
