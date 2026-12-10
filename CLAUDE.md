@@ -2,8 +2,8 @@
 
 Diese Datei ist die Übergabe aus der bisherigen Arbeit (Claude-App/Cowork, Okt.–Nov. 2026)
 an Claude Code. Sie beschreibt Projekt, Arbeitsweise, Stand, Technik und Testwerkzeuge.
-Stand: **Version 0.3.21** (0.3.17 NPC-Limit/Leistung, 0.3.18 Log, 0.3.19 Log-Dateiname,
-0.3.20 40 NPC-Plätze, VM-Band öffnet über die volle Breite, 0.3.21 neue LiveArea-Bilder).
+Stand: **Version 0.3.22** (0.3.17 NPC-Limit/Leistung, 0.3.18 Log, 0.3.19 Log-Dateiname,
+0.3.20 40 NPC-Plätze, VM-Band öffnet über die volle Breite, 0.3.21 neue LiveArea-Bilder, 0.3.22 Variante B aktiv).
 
 ## 1. Projekt in einem Satz
 Nativer Vita-Port der deutschen Pokémon-Saphir-Version (später Rubin) auf Basis der
