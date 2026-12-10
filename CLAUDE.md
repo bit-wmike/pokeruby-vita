@@ -2,8 +2,8 @@
 
 Diese Datei ist die Übergabe aus der bisherigen Arbeit (Claude-App/Cowork, Okt.–Nov. 2026)
 an Claude Code. Sie beschreibt Projekt, Arbeitsweise, Stand, Technik und Testwerkzeuge.
-Stand: **Version 0.3.20** (0.3.17 NPC-Limit/Leistung, 0.3.18 Log, 0.3.19 Log-Dateiname,
-0.3.20 40 NPC-Plätze, VM-Band öffnet über die volle Breite).
+Stand: **Version 0.3.21** (0.3.17 NPC-Limit/Leistung, 0.3.18 Log, 0.3.19 Log-Dateiname,
+0.3.20 40 NPC-Plätze, VM-Band öffnet über die volle Breite, 0.3.21 neue LiveArea-Bilder).
 
 ## 1. Projekt in einem Satz
 Nativer Vita-Port der deutschen Pokémon-Saphir-Version (später Rubin) auf Basis der
@@ -38,8 +38,11 @@ pret/pokeruby-Decomp: der C-Code des Spiels läuft direkt auf der Vita, die GBA-
   `git -c user.name=bit-wmike -c user.email=295828+bit-wmike@users.noreply.github.com commit ...`
 - Commit-Nachricht: `0.3.x: kurze Zusammenfassung` + Stichpunkte. Pro ausgelieferter VPK ein
   Commit mit erhöhter Version.
-- Nintendo-Grafiken für die LiveArea liegen nur lokal in `platform/vita/sce_sys_local_<game>/`
-  (git-ignoriert); ohne sie wird eine Standard-LiveArea erzeugt.
+- LiveArea/Icon (ab 0.3.21): `tools/port/keyart/make_keyart.py` rendert Szenen mit dem Host-Build
+  (Weitsicht, Kampf ohne Boxen per `PKR_NOUI=1`), eigenes Logo (Fredoka/Nunito, OFL), Varianten A/B/C in
+  `platform/vita/keyart/`, aktiv (`--use X`) = `platform/vita/sce_sys_sapphire/` (Wahl in `keyart/VARIANT`).
+  Ein lokaler Ordner `platform/vita/sce_sys_local_<game>/` (git-ignoriert) hätte Vorrang – dort lagen früher
+  die Nintendo-Bilder, deshalb fehlten sie in Cloud-Builds.
 
 ## 4. Bauen
 Voraussetzungen (Linux): `gcc` mit 32-Bit-Multilib, `python3` mit Pillow, VitaSDK unter

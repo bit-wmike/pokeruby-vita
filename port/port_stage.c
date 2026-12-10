@@ -1730,6 +1730,10 @@ void PortStage_Present(const u32 *field, int fpitch, const u32 *ui, int upitch)
     f.hud = &sHud[0][0];
     f.hudBlits = sHudBlit;
     f.nhud = nhud;
+#ifndef __vita__
+    if (getenv("PKR_NOUI"))   /* host: battle field without boxes/text (LiveArea pictures) */
+        f.nblits = f.nhud = 0;
+#endif
     Platform_PresentBattle(&f);
 }
 
